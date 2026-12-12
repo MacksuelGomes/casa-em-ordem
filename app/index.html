@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa em Ordem — app</title>
+<meta name="description" content="Rotina de 15 minutos por zona: tarefas do dia, semana, sequência e destralhe de 7 dias.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="brand">Casa <em>em Ordem</em></p>
+    <p class="date" id="todayLabel"></p>
+    <div class="stats" aria-label="Seu progresso">
+      <div class="stat"><strong id="streakValue">0</strong><span id="streakLabel">dias de sequência</span></div>
+      <div class="stat"><strong id="todayPct">0%</strong><span>de hoje</span></div>
+      <div class="stat"><strong id="weekPct">0%</strong><span>da semana</span></div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Progresso de hoje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="todayBarWrap">
+      <div class="bar-fill" id="todayBar"></div>
+    </div>
+    <p class="streak-note" id="streakNote">Um dia conta para a sequência quando você marca todas as tarefas do dia.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="todayTitle">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Tarefas do dia · rotina de 15 min por zona</p>
+        <h1 id="todayTitle">Hoje</h1>
+        <p class="focus" id="zoneFocus"></p>
+      </div>
+      <div class="timer" aria-label="Cronômetro de 15 minutos">
+        <strong id="timerValue">15:00</strong>
+        <div class="timer-actions">
+          <button type="button" id="timerToggle">Iniciar</button>
+          <button type="button" id="timerReset" class="ghost">Zerar</button>
+        </div>
+      </div>
+    </div>
+    <ul class="tasks" id="todayTasks"></ul>
+    <p class="done-msg" id="doneMsg" hidden>Dia fechado. Casa em ordem, sem faxina infinita. ✓</p>
+  </section>
+
+  <section aria-labelledby="weekTitle">
+    <p class="kicker">Sua semana</p>
+    <h2 id="weekTitle">Uma zona por dia</h2>
+    <ol class="week" id="weekList"></ol>
+  </section>
+
+  <section aria-labelledby="destralheTitle">
+    <p class="kicker">Destralhe</p>
+    <h2 id="destralheTitle">Destralhe em 7 dias</h2>
+    <p class="focus">Um foco pequeno por dia. Marque conforme concluir — no seu ritmo, sem precisar ser em dias seguidos.</p>
+    <div class="bar light" role="progressbar" aria-label="Progresso do destralhe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="destralheBarWrap">
+      <div class="bar-fill" id="destralheBar"></div>
+    </div>
+    <p class="progress-label" id="destralheLabel">0 de 7 dias</p>
+    <ul class="tasks" id="destralheList"></ul>
+  </section>
+
+  <section class="example" aria-labelledby="exampleTitle">
+    <p class="example-tag" id="exampleTitle">Exemplo fictício</p>
+    <p id="exampleText"></p>
+  </section>
+
+  <section class="danger" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">Recomeçar</h2>
+    <p>Apaga tarefas marcadas, sequência e destralhe salvos neste aparelho.</p>
+    <button type="button" class="reset-btn" id="resetBtn">Reiniciar tudo</button>
+  </section>
+
+  <footer>
+    <p>Casa em Ordem · Seus dados ficam salvos só neste aparelho (localStorage).</p>
+    <p>© 2026 Ascensão Empreendedora</p>
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="resetModal" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalText">
+    <h2 id="resetModalTitle">Reiniciar tudo?</h2>
+    <p id="resetModalText">Isso apaga o progresso salvo neste aparelho e não tem como desfazer.</p>
+    <div class="modal-actions">
+      <button type="button" id="resetCancel" class="ghost-dark">Cancelar</button>
+      <button type="button" id="resetConfirm" class="confirm-btn">Sim, reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
