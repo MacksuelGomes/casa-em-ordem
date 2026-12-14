@@ -3,91 +3,242 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casa em Ordem — app</title>
-<meta name="description" content="Rotina de 15 minutos por zona: tarefas do dia, semana, sequência e destralhe de 7 dias.">
+<title>Casa em Ordem — App-guia | Ascensão Empreendedora</title>
+<meta name="description" content="App-guia de manutenção da casa: diagnóstico, hoje guiado com critério de pronto, modos visita/cansado/semana difícil, divisão entre moradores, destralhe, pesado mensal, inventário, manutenção, contas, visitas, fotos antes/depois, compras, registro e gráficos.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <p class="brand">Casa <em>em Ordem</em></p>
-    <p class="date" id="todayLabel"></p>
-    <div class="stats" aria-label="Seu progresso">
-      <div class="stat"><strong id="streakValue">0</strong><span id="streakLabel">dias de sequência</span></div>
-      <div class="stat"><strong id="todayPct">0%</strong><span>de hoje</span></div>
-      <div class="stat"><strong id="weekPct">0%</strong><span>da semana</span></div>
-    </div>
-    <div class="bar" role="progressbar" aria-label="Progresso de hoje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="todayBarWrap">
-      <div class="bar-fill" id="todayBar"></div>
-    </div>
-    <p class="streak-note" id="streakNote">Um dia conta para a sequência quando você marca todas as tarefas do dia.</p>
-  </div>
+<header class="topo">
+  <div class="marca">Casa <strong>em Ordem</strong></div>
+  <p class="tagline">Pouco por dia, uma zona por vez — sem faxina infinita.</p>
+  <nav class="menu" aria-label="Seções do app">
+    <button type="button" class="menu-btn ativo" data-aba="hoje">Hoje</button>
+    <button type="button" class="menu-btn" data-aba="semana">Semana</button>
+    <button type="button" class="menu-btn" data-aba="destralhe">Destralhe</button>
+    <button type="button" class="menu-btn" data-aba="casa">Casa</button>
+    <button type="button" class="menu-btn" data-aba="compras">Compras</button>
+    <button type="button" class="menu-btn" data-aba="registro">Registro</button>
+    <button type="button" class="menu-btn" data-aba="guia">Guia</button>
+  </nav>
 </header>
 
-<main class="wrap">
-  <section aria-labelledby="todayTitle">
-    <div class="section-head">
-      <div>
-        <p class="kicker">Tarefas do dia · rotina de 15 min por zona</p>
-        <h1 id="todayTitle">Hoje</h1>
-        <p class="focus" id="zoneFocus"></p>
-      </div>
-      <div class="timer" aria-label="Cronômetro de 15 minutos">
-        <strong id="timerValue">15:00</strong>
-        <div class="timer-actions">
-          <button type="button" id="timerToggle">Iniciar</button>
-          <button type="button" id="timerReset" class="ghost">Zerar</button>
+<div class="aviso" role="note">
+  <strong>Organização doméstica educacional.</strong> Sem promessa de casa de revista nem de “sem esforço”.
+  O método é manutenção curta e repetível para a sua casa real. Seus dados ficam só neste aparelho.
+</div>
+
+<main>
+  <!-- HOJE -->
+  <section id="aba-hoje" class="aba">
+    <h2 id="hojeTitulo">Hoje</h2>
+    <p class="intro" id="hojeIntro"></p>
+    <div id="diagnosticoBox"></div>
+    <div id="retomadaBox"></div>
+    <div class="cartoes" id="hojeCartoes"></div>
+    <div class="card" id="hojeCard"></div>
+    <div class="card">
+      <h3>Modos para dias reais</h3>
+      <p class="nota">Visita chegando, dia cansado ou semana difícil: escolha o modo e siga o roteiro. Conta no registro igual.</p>
+      <div class="categorias" id="modosBotoes"></div>
+      <div id="modoBox"></div>
+    </div>
+    <p class="salvo" aria-live="polite">Salva automaticamente neste aparelho.</p>
+  </section>
+
+  <!-- SEMANA -->
+  <section id="aba-semana" class="aba oculto">
+    <h2>Sua semana</h2>
+    <p class="intro">Plano montado do seu diagnóstico, com responsável em rodízio. Zona que não coube nesta semana entra na próxima — sem acumular.</p>
+    <div class="card"><h3>Plano da semana</h3><div id="semanaLista"></div></div>
+    <div class="card">
+      <h3>Pesado mensal em rodízio</h3>
+      <p class="nota">Um item por semana. Em cerca de dois meses, a casa inteira passou pelo pesado — sem sábado perdido.</p>
+      <div id="pesadoBox"></div>
+    </div>
+    <div class="card">
+      <h3>Revisão de domingo</h3>
+      <p class="nota">Cinco minutos: o que funcionou, o que atrasou e o ajuste da semana que vem.</p>
+      <div id="revisaoBox"></div>
+    </div>
+    <div class="card">
+      <h3>Seu diagnóstico</h3>
+      <div id="perfilResumo"></div>
+      <button type="button" class="btn" id="btnRefazerDiag">Refazer diagnóstico</button>
+    </div>
+  </section>
+
+  <!-- DESTRALHE -->
+  <section id="aba-destralhe" class="aba oculto">
+    <h2>Destralhe guiado</h2>
+    <p class="intro">Um foco pequeno por dia, decisão item a item: fica, doa, vende ou descarta. E a sacola tem prazo para sair.</p>
+    <div class="cartoes" id="destralheCartoes"></div>
+    <div class="card"><h3>7 dias de destralhe</h3><div id="destralheLista"></div></div>
+    <div class="card">
+      <h3>Registrar decisão</h3>
+      <form id="formDecisao" autocomplete="off">
+        <div class="grid2">
+          <div><label for="decItem">Item ou lote</label><input id="decItem" type="text" placeholder="Ex.: 5 camisetas, potes sem tampa"></div>
+          <div><label for="decTipo">Decisão</label><select id="decTipo"></select></div>
+          <div><label for="decQtd">Quantidade</label><input id="decQtd" type="number" min="1" step="1" value="1"></div>
+          <div><label for="decValor">Valor se vender (R$, opcional)</label><input id="decValor" type="number" min="0" step="any" placeholder="0"></div>
         </div>
+        <button type="submit" class="btn primario">Registrar decisão</button>
+      </form>
+      <div id="decisoesLista"></div>
+    </div>
+    <div class="card">
+      <h3>Sacola de saída</h3>
+      <div id="sacolaBox"></div>
+    </div>
+  </section>
+
+  <!-- CASA -->
+  <section id="aba-casa" class="aba oculto">
+    <h2>Casa sob controle</h2>
+    <p class="intro">Onde guardei, manutenção vencendo, contas da casa, visitas e eventos, fotos antes/depois.</p>
+    <div class="cartoes" id="casaCartoes"></div>
+
+    <div class="card">
+      <h3>Inventário — onde guardei?</h3>
+      <label for="invBusca">Buscar item</label>
+      <input id="invBusca" type="search" placeholder="Ex.: pilha, documento, cabo, remédio">
+      <form id="formInventario" autocomplete="off">
+        <div class="grid2">
+          <div><label for="invItem">Item</label><input id="invItem" type="text" placeholder="Ex.: pilhas AA"></div>
+          <div><label for="invLocal">Onde está</label><input id="invLocal" type="text" placeholder="Ex.: gaveta da sala, caixa azul"></div>
+          <div><label for="invNota">Observação (opcional)</label><input id="invNota" type="text" placeholder="Ex.: validade, quantidade"></div>
+        </div>
+        <button type="submit" class="btn primario">Guardar no inventário</button>
+      </form>
+      <div id="inventarioLista"></div>
+    </div>
+
+    <div class="card">
+      <h3>Manutenção vencendo</h3>
+      <form id="formManutencao" autocomplete="off">
+        <div class="grid2">
+          <div><label for="manItem">Item</label><input id="manItem" type="text" placeholder="Ex.: filtro do ar-condicionado"></div>
+          <div><label for="manCada">Repetir a cada (dias)</label><input id="manCada" type="number" min="1" step="1" value="30"></div>
+          <div><label for="manUltima">Última vez feita</label><input id="manUltima" type="date"></div>
+        </div>
+        <button type="submit" class="btn primario">Adicionar manutenção</button>
+      </form>
+      <div id="manutencaoLista"></div>
+    </div>
+
+    <div class="card">
+      <h3>Contas da casa</h3>
+      <p class="nota">Dia de vencimento e marcação de pago no mês. Não anote senha nem número completo de conta.</p>
+      <form id="formConta" autocomplete="off">
+        <div class="grid2">
+          <div><label for="contaNome">Conta</label><input id="contaNome" type="text" placeholder="Ex.: energia"></div>
+          <div><label for="contaDia">Vence dia</label><input id="contaDia" type="number" min="1" max="31" step="1" placeholder="10"></div>
+          <div><label for="contaValor">Valor típico (R$, opcional)</label><input id="contaValor" type="number" min="0" step="any" placeholder="0"></div>
+        </div>
+        <button type="submit" class="btn primario">Adicionar conta</button>
+      </form>
+      <div id="contasLista"></div>
+    </div>
+
+    <div class="card">
+      <h3>Visitas e eventos</h3>
+      <form id="formVisita" autocomplete="off">
+        <div class="grid2">
+          <div><label for="visTitulo">O quê</label><input id="visTitulo" type="text" placeholder="Ex.: aniversário, sogra vem almoçar"></div>
+          <div><label for="visData">Data</label><input id="visData" type="date"></div>
+          <div><label for="visNota">Observação (opcional)</label><input id="visNota" type="text" placeholder="Ex.: 8 pessoas, trazer cadeiras"></div>
+        </div>
+        <button type="submit" class="btn primario">Adicionar visita/evento</button>
+      </form>
+      <div id="visitasLista"></div>
+    </div>
+
+    <div class="card">
+      <h3>Fotos antes / depois</h3>
+      <p class="nota">Registre o antes e o depois de um cômodo. A foto é reduzida e fica só neste aparelho.</p>
+      <form id="formFoto" autocomplete="off">
+        <div class="grid2">
+          <div><label for="fotoLocal">Cômodo / local</label><input id="fotoLocal" type="text" placeholder="Ex.: cozinha, guarda-roupa"></div>
+          <div><label for="fotoQuando">Momento</label><select id="fotoQuando"><option>Antes</option><option>Depois</option></select></div>
+          <div><label for="fotoArquivo">Foto</label><input id="fotoArquivo" type="file" accept="image/*"></div>
+        </div>
+        <button type="submit" class="btn primario">Salvar foto</button>
+      </form>
+      <div id="fotosLista"></div>
+    </div>
+  </section>
+
+  <!-- COMPRAS -->
+  <section id="aba-compras" class="aba oculto">
+    <h2>Lista de compras da casa</h2>
+    <p class="intro">Produtos de limpeza e itens que acabaram. Recorrente volta para a lista toda semana com um toque.</p>
+    <div class="cartoes" id="comprasCartoes"></div>
+    <div class="card">
+      <h3>Adicionar item</h3>
+      <form id="formCompra" autocomplete="off">
+        <div class="grid2">
+          <div><label for="compraNome">Item</label><input id="compraNome" type="text" placeholder="Ex.: detergente"></div>
+          <div><label for="compraQtd">Quantidade</label><input id="compraQtd" type="text" placeholder="Ex.: 2 un, 1 pacote"></div>
+          <div><label for="compraCat">Categoria</label><select id="compraCat">
+            <option>Limpeza</option><option>Cozinha</option><option>Banheiro</option><option>Lavanderia</option><option>Manutenção</option><option>Outros</option>
+          </select></div>
+          <div><label for="compraRec">Recorrente?</label><select id="compraRec"><option value="">Não</option><option value="semanal">Semanal</option><option value="mensal">Mensal</option></select></div>
+        </div>
+        <button type="submit" class="btn primario">Adicionar à lista</button>
+      </form>
+      <h3 class="sub">Faltando? Toque para adicionar</h3>
+      <div class="categorias" id="comprasRapidas"></div>
+    </div>
+    <div class="card">
+      <h3>Sua lista</h3>
+      <div id="comprasLista"></div>
+      <div class="acoes">
+        <button type="button" class="btn" id="btnCopiarLista">Copiar lista para enviar</button>
+        <button type="button" class="btn" id="btnRecorrentes">Repor recorrentes na lista</button>
       </div>
     </div>
-    <ul class="tasks" id="todayTasks"></ul>
-    <p class="done-msg" id="doneMsg" hidden>Dia fechado. Casa em ordem, sem faxina infinita. ✓</p>
   </section>
 
-  <section aria-labelledby="weekTitle">
-    <p class="kicker">Sua semana</p>
-    <h2 id="weekTitle">Uma zona por dia</h2>
-    <ol class="week" id="weekList"></ol>
-  </section>
-
-  <section aria-labelledby="destralheTitle">
-    <p class="kicker">Destralhe</p>
-    <h2 id="destralheTitle">Destralhe em 7 dias</h2>
-    <p class="focus">Um foco pequeno por dia. Marque conforme concluir — no seu ritmo, sem precisar ser em dias seguidos.</p>
-    <div class="bar light" role="progressbar" aria-label="Progresso do destralhe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="destralheBarWrap">
-      <div class="bar-fill" id="destralheBar"></div>
+  <!-- REGISTRO -->
+  <section id="aba-registro" class="aba oculto">
+    <h2>Registro e gráficos</h2>
+    <p class="intro">Minutos feitos, dias cumpridos, zonas atrasadas e quem fez o quê — para ajustar o plano, não para se culpar.</p>
+    <div class="cartoes" id="registroCartoes"></div>
+    <div class="card"><h3>Gráficos de desenvolvimento</h3><div id="graficos"></div></div>
+    <div class="card">
+      <h3>Histórico recente</h3>
+      <div id="historicoLista"></div>
     </div>
-    <p class="progress-label" id="destralheLabel">0 de 7 dias</p>
-    <ul class="tasks" id="destralheList"></ul>
+    <div class="card">
+      <h3>Seus dados</h3>
+      <p class="nota">Tudo fica neste aparelho (localStorage). Exporte uma cópia de segurança quando quiser.</p>
+      <div class="acoes">
+        <button type="button" class="btn" id="btnExportar">Exportar tudo (JSON)</button>
+        <button type="button" class="btn perigo" id="btnReset">Reiniciar app</button>
+      </div>
+      <div id="resetBox"></div>
+    </div>
   </section>
 
-  <section class="example" aria-labelledby="exampleTitle">
-    <p class="example-tag" id="exampleTitle">Exemplo fictício</p>
-    <p id="exampleText"></p>
+  <!-- GUIA -->
+  <section id="aba-guia" class="aba oculto">
+    <h2>Guia rápido do método</h2>
+    <p class="intro">O passo a passo completo está no ebook. Aqui, o essencial para usar o app sem travar.</p>
+    <div id="guiaLista"></div>
+    <div class="card">
+      <h3>Critério de “pronto” por cômodo</h3>
+      <div id="prontoLista"></div>
+    </div>
+    <div class="card exemplo">
+      <p class="nota" id="exemploTexto"></p>
+    </div>
   </section>
-
-  <section class="danger" aria-labelledby="resetTitle">
-    <h2 id="resetTitle">Recomeçar</h2>
-    <p>Apaga tarefas marcadas, sequência e destralhe salvos neste aparelho.</p>
-    <button type="button" class="reset-btn" id="resetBtn">Reiniciar tudo</button>
-  </section>
-
-  <footer>
-    <p>Casa em Ordem · Seus dados ficam salvos só neste aparelho (localStorage).</p>
-    <p>© 2026 Ascensão Empreendedora</p>
-  </footer>
 </main>
 
-<div class="modal-backdrop" id="resetModal" hidden>
-  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalText">
-    <h2 id="resetModalTitle">Reiniciar tudo?</h2>
-    <p id="resetModalText">Isso apaga o progresso salvo neste aparelho e não tem como desfazer.</p>
-    <div class="modal-actions">
-      <button type="button" id="resetCancel" class="ghost-dark">Cancelar</button>
-      <button type="button" id="resetConfirm" class="confirm-btn">Sim, reiniciar</button>
-    </div>
-  </div>
-</div>
+<footer>
+  <p>Casa em Ordem · Ascensão Empreendedora — manutenção curta, uma zona por vez.</p>
+  <p>© 2026 Ascensão Empreendedora</p>
+</footer>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
